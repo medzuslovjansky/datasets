@@ -1,0 +1,8 @@
+node_modules/
+cache/
+data/
+private/
+.env
+.env.*
+
+.agents/

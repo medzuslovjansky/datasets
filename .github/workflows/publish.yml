@@ -1,0 +1,49 @@
+# How it works: PUBLISHING.md
+name: publish
+
+on:
+  schedule:
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+    inputs:
+      first_publish:
+        description: The dataset is not on Hugging Face yet
+        type: boolean
+        default: false
+      skip_shrink_check:
+        description: Publish even if a file lost 5 % of its lines or more, or a tab is gone
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  dictionary:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: huggingface
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      HF_NAMESPACE: ${{ vars.HF_NAMESPACE }}
+      FIRST_PUBLISH: ${{ inputs.first_publish && '1' || '' }}
+      SKIP_SHRINK_CHECK: ${{ inputs.skip_shrink_check && '1' || '' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: astral-sh/setup-uv@v7
+      - id: publish
+        run: ./publish.sh dictionary-raw
+        env:
+          GOOGLE_SA_KEY: ${{ secrets.GOOGLE_SA_KEY }}
+          SHEET_ID: ${{ vars.SHEET_ID }}
+      - if: steps.publish.outputs.published == 'true'
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: dictionary-raw/data/*

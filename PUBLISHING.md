@@ -1,0 +1,15 @@
+# Publishing
+
+`publish.sh <directory>` builds a dataset and sends it to Hugging Face. The [`publish`](.github/workflows/publish.yml) workflow runs it daily at 04:00 UTC, or on demand.
+
+It publishes only when something changed:
+
+- `data/MANIFEST.tsv` (the data files and the card) equals the published one: nothing is published.
+- A file lost 5 % of its lines or more, or a tab is gone: it stops. To accept that, run the workflow with `skip_shrink_check`.
+- The published manifest cannot be read: it stops. A dataset that is not on Hugging Face yet is published once with `first_publish`.
+
+Otherwise `README.md`, `LICENSE.md` and `data/` replace the contents of the dataset, and the commit is tagged with `data/VERSION` (a second change on the same day gets `.2`).
+
+The workflow runs in the environment `huggingface`: the secrets `HF_TOKEN` (write access to the datasets) and `GOOGLE_SA_KEY` (a read-only Google service account), the variables `HF_NAMESPACE` and, optionally, `SHEET_ID`.
+
+A new dataset is a directory with `build.sh` and `README.md`, and a step in the workflow.
