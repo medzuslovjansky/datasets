@@ -5,7 +5,7 @@
 It publishes only when something changed:
 
 - `data/MANIFEST.tsv` (the data files and the card) equals the published one: nothing is published.
-- A file lost 5 % of its lines or more, or a tab is gone: it stops. To accept that, run the workflow with `skip_shrink_check`.
+- A data file lost 5 % of its lines or more, or a tab is gone: it stops. To accept that, run the workflow with `skip_shrink_check`.
 - The published manifest cannot be read: it stops. A dataset that is not on Hugging Face yet is published once with `first_publish`.
 
 Otherwise `README.md`, `LICENSE.md` and `data/` replace the contents of the dataset, and the commit is tagged with `data/VERSION` (a second change on the same day gets `.2`).

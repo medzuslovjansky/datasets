@@ -56,7 +56,7 @@ data/
 └── VERSION                date of the snapshot, also the name of the tag
 ```
 
-A leading `!` marks a machine translation nobody has checked, and a bare `!` stands where there is none yet. A `#` flags a word or a detail for review. The `id` links rows across the `words*` tabs. A tab added to the sheet is copied too. A tab that is removed, renamed or much shorter stops the publication until the workflow is run with `skip_shrink_check`.
+A leading `!` marks a machine translation nobody has checked, and a bare `!` means there is no translation yet, though a cell may also just be empty. A `#` flags a word or a detail for review. The `id` links rows across the `words*` tabs. A tab added to the sheet is copied too. A tab that is removed, renamed or much shorter stops the publication until the workflow is run with `skip_shrink_check`.
 
 Every publication is a commit on `main`, tagged with the date of the snapshot (`YYYY-MM-DD`). `main` moves; to get the same data later, use a tag or a commit.
 
