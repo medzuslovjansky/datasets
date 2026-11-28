@@ -4,7 +4,7 @@
 # env: HF_TOKEN, HF_NAMESPACE; FIRST_PUBLISH=1 for a dataset not on Hugging Face yet; SKIP_SHRINK_CHECK=1 to publish a deliberate large drop.
 #
 # Nothing is published when data/MANIFEST.tsv (see manifest.sh) equals the published one,
-# or when a file lost 5 % of its lines or more (or is gone), unless SKIP_SHRINK_CHECK=1.
+# or when a data file lost 5 % of its lines or more (or is gone), unless SKIP_SHRINK_CHECK=1.
 # The commit is tagged with data/VERSION, or VERSION.2, .3 when that tag is taken.
 set -eu
 cd "$(dirname "$0")/$1"
@@ -24,7 +24,7 @@ if [ "${FIRST_PUBLISH:-}" != 1 ]; then
     echo "$repo: unchanged"; out published=false; exit 0
   fi
   [ "${SKIP_SHRINK_CHECK:-}" = 1 ] || awk -F '\t' 'NR == FNR { now[$1] = $2; next }
-    now[$1] + 0 < $2 * 0.95 { print "shrunk: " $1 " " $2 " -> " now[$1] + 0; bad = 1 }
+    $1 !~ /\.md$/ && $2 > 0 && now[$1] + 0 <= $2 * 0.95 { print "shrunk: " $1 " " $2 " -> " now[$1] + 0; bad = 1 }
     END { exit bad }' data/MANIFEST.tsv cache/prev/data/MANIFEST.tsv
 fi
 
