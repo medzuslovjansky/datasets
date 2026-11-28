@@ -4,10 +4,16 @@ name: publish
 on:
   schedule:
     - cron: '0 4 * * *'
+    - cron: '0 6 3,22 * *'
   workflow_dispatch:
     inputs:
+      dataset:
+        description: What to publish
+        type: choice
+        options: [all, dictionary-raw, isvwiki-corpus, wiki-titles]
+        default: all
       first_publish:
-        description: The dataset is not on Hugging Face yet
+        description: The dataset is not on Hugging Face yet (choose that dataset above, not all)
         type: boolean
         default: false
       skip_shrink_check:
@@ -19,9 +25,37 @@ permissions:
   contents: read
 
 jobs:
-  dictionary:
+  plan:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    outputs:
+      datasets: ${{ steps.pick.outputs.datasets }}
+    steps:
+      - id: pick
+        env:
+          EVENT: ${{ github.event_name }}
+          CRON: ${{ github.event.schedule }}
+          CHOSEN: ${{ inputs.dataset }}
+        run: |
+          if [ "$EVENT" = schedule ]; then
+            case $CRON in
+              '0 4 * * *') list='["dictionary-raw","isvwiki-corpus"]' ;;
+              *) list='["wiki-titles"]' ;;
+            esac
+          elif [ "$CHOSEN" = all ]; then
+            list='["dictionary-raw","isvwiki-corpus","wiki-titles"]'
+          else
+            list="[\"$CHOSEN\"]"
+          fi
+          echo "datasets=$list" >> "$GITHUB_OUTPUT"
+
+  publish:
+    needs: plan
+    strategy:
+      fail-fast: false
+      matrix:
+        dataset: ${{ fromJSON(needs.plan.outputs.datasets) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
     environment: huggingface
     permissions:
       contents: read
@@ -38,12 +72,14 @@ jobs:
         with:
           node-version: 24
       - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: false
       - id: publish
-        run: ./publish.sh dictionary-raw
+        run: ./publish.sh ${{ matrix.dataset }}
         env:
-          GOOGLE_SA_KEY: ${{ secrets.GOOGLE_SA_KEY }}
+          GOOGLE_SA_KEY: ${{ matrix.dataset == 'dictionary-raw' && secrets.GOOGLE_SA_KEY || '' }}
           SHEET_ID: ${{ vars.SHEET_ID }}
       - if: steps.publish.outputs.published == 'true'
         uses: actions/attest-build-provenance@v4
         with:
-          subject-path: dictionary-raw/data/*
+          subject-path: ${{ matrix.dataset }}/data/*

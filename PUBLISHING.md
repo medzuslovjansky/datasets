@@ -1,6 +1,6 @@
 # Publishing
 
-`publish.sh <directory>` builds a dataset and sends it to Hugging Face. The [`publish`](.github/workflows/publish.yml) workflow runs it daily at 04:00 UTC, or on demand.
+`publish.sh <directory>` builds a dataset and sends it to Hugging Face. The [`publish`](.github/workflows/publish.yml) workflow runs it for every dataset, or on demand for the one chosen: `dictionary-raw` and `isvwiki-corpus` daily at 04:00 UTC, `wiki-titles` on the 3rd and the 22nd of the month at 06:00 UTC (a build downloads about 3 GB of Wikimedia dumps).
 
 It publishes only when something changed:
 
@@ -10,6 +10,6 @@ It publishes only when something changed:
 
 Otherwise `README.md`, `LICENSE.md` and `data/` replace the contents of the dataset, and the commit is tagged with `data/VERSION` (a second change on the same day gets `.2`).
 
-The workflow runs in the environment `huggingface`: the secrets `HF_TOKEN` (write access to the datasets) and `GOOGLE_SA_KEY` (a read-only Google service account), the variables `HF_NAMESPACE` and, optionally, `SHEET_ID`.
+The workflow runs in the environment `huggingface`: the secrets `HF_TOKEN` (write access to the datasets) and `GOOGLE_SA_KEY` (a read-only Google service account, given to `dictionary-raw` only; it lists the tabs, their content is exported without it, so the sheet must stay readable by anyone with the link), the variables `HF_NAMESPACE` and, optionally, `SHEET_ID`.
 
-A new dataset is a directory with `build.sh` and `README.md`, and a step in the workflow.
+A new dataset is a directory with `build.sh` and `README.md`, and an entry in the `plan` job of the workflow (which schedule runs it) and in the `dataset` choice.
