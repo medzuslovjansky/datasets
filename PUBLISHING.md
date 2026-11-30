@@ -1,6 +1,6 @@
 # Publishing
 
-`publish.sh <directory>` builds a dataset and sends it to Hugging Face. The [`publish`](.github/workflows/publish.yml) workflow runs it for every dataset, or on demand for the one chosen: `dictionary-raw` and `isvwiki-corpus` daily at 04:00 UTC, `wiki-titles` on the 3rd and the 22nd of the month at 06:00 UTC (a build downloads about 3 GB of Wikimedia dumps).
+`publish.sh <directory>` builds a dataset and sends it to Hugging Face. The [`publish`](.github/workflows/publish.yml) workflow runs it for every dataset, or on demand for the one chosen: `dictionary-raw` and `isvwiki-corpus` daily at 04:00 UTC, `wiki-titles` on the 3rd and the 22nd of the month at 06:00 UTC (a build downloads about 7 GB of Wikimedia dumps).
 
 It publishes only when something changed:
 

@@ -23,7 +23,7 @@ Every article of the Interslavic Wikipedia as plain text. Updated daily when the
 
 ### [wiki-titles](https://huggingface.co/datasets/interslavic/wiki-titles)
 
-The title of one subject in each Slavic Wikipedia, side by side, and the other names those Wikipedias redirect to it. Updated twice a month, after the Wikidata dumps.
+The title of one subject in each Slavic Wikipedia, side by side, the other names those Wikipedias redirect to it, and how much each article is read. Updated twice a month, after the Wikidata dumps.
 
 [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/datasets/interslavic/wiki-titles)
 [![Scripts](https://img.shields.io/badge/scripts-181717?logo=github)](wiki-titles)
