@@ -1,6 +1,6 @@
 ---
 pretty_name: Slavic Wikipedia titles aligned
-language: [isv, en, ru, be, be-tarask, uk, rue, pl, csb, szl, cs, sk, hsb, dsb, sl, hr, bs, sr, sh, mk, bg, cu, rsk]
+language: [isv, en, ru, be, uk, rue, pl, csb, szl, cs, sk, hsb, dsb, sl, hr, bs, sr, sh, mk, bg, cu, rsk]
 license: [cc0-1.0, cc-by-sa-4.0]
 configs:
   - config_name: titles
