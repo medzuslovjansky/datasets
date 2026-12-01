@@ -1,11 +1,11 @@
 #!/bin/bash
-# Rebuilds data/ from the latest Wikimedia dumps. Usage: ./build.sh [titles|redirects]...
-# Every dump is read from its dated run and checked against the sha1 Wikimedia published;
+# Rebuilds data/ from the latest Wikimedia dumps. Usage: ./build.sh [titles|redirects|views]...
+# Every dump is read from its dated run and checked against the sha1 Wikimedia published (the pageview dump has none);
 # data/SOURCES.tsv lists them, data/VERSION is the date of the Wikidata run.
 set -euo pipefail
 cd "$(dirname "$0")"
 mkdir -p data cache
-[ $# -gt 0 ] || set -- titles redirects
+[ $# -gt 0 ] || set -- titles redirects views
 
 for step; do
   export SOURCES="cache/sources-$step.tsv"
@@ -26,6 +26,11 @@ for step; do
     # each wiki's latest run, up to one run behind Wikidata; pinning the dates per wiki would align them
     python3 -I redirects.py isv ru be be-tarask uk rue pl csb szl cs sk hsb dsb sl hr bs sr sh mk bg cu rsk \
       > data/redirects.tsv
+    ;;
+  views)
+    # needs data/titles.tsv and data/redirects.tsv; streams ~4 GB bz2 of user page views of every wiki
+    python3 -I views.py fetch | bzip2 -dc | python3 -I views.py sum > data/views.tsv.tmp
+    mv data/views.tsv.tmp data/views.tsv
     ;;
   *) echo "unknown step: $step" >&2; exit 2 ;;
   esac
