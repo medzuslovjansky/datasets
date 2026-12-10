@@ -10,7 +10,7 @@ on:
       dataset:
         description: What to publish
         type: choice
-        options: [all, dictionary-raw, isvwiki-corpus, wiki-titles]
+        options: [all, dictionary-raw, isvwiki-corpus, intelligibility, wiki-titles]
         default: all
       first_publish:
         description: The dataset is not on Hugging Face yet (choose that dataset above, not all)
@@ -38,11 +38,11 @@ jobs:
         run: |
           if [ "$EVENT" = schedule ]; then
             case $CRON in
-              '0 4 * * *') list='["dictionary-raw","isvwiki-corpus"]' ;;
+              '0 4 * * *') list='["dictionary-raw","isvwiki-corpus","intelligibility"]' ;;
               *) list='["wiki-titles"]' ;;
             esac
           elif [ "$CHOSEN" = all ]; then
-            list='["dictionary-raw","isvwiki-corpus","wiki-titles"]'
+            list='["dictionary-raw","isvwiki-corpus","intelligibility","wiki-titles"]'
           else
             list="[\"$CHOSEN\"]"
           fi
