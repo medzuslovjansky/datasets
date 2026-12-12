@@ -21,6 +21,14 @@ Every article of the Interslavic Wikipedia as plain text. Updated daily when the
 [![Scripts](https://img.shields.io/badge/scripts-181717?logo=github)](isvwiki-corpus)
 [![license: CC BY-SA 4.0](https://img.shields.io/badge/license-CC%20BY--SA%204.0-blue)](isvwiki-corpus/LICENSE.md)
 
+### [intelligibility](https://huggingface.co/datasets/interslavic/intelligibility)
+
+How well the speakers of each Slavic language understand each Interslavic word: the answers collected by Slovosbor. Updated daily when the answers change.
+
+[![Hugging Face](https://img.shields.io/badge/Hugging%20Face-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/datasets/interslavic/intelligibility)
+[![Scripts](https://img.shields.io/badge/scripts-181717?logo=github)](intelligibility)
+[![license: CC BY 4.0](https://img.shields.io/badge/license-CC%20BY%204.0-blue)](intelligibility/LICENSE.md)
+
 ### [wiki-titles](https://huggingface.co/datasets/interslavic/wiki-titles)
 
 The title of one subject in each Slavic Wikipedia, side by side, the other names those Wikipedias redirect to it, and how much each article is read. Updated twice a month, after the Wikidata dumps.
